@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071b2b">
+<meta name="description" content="نمایش و ثبت قیمت دلار و دینار در بازار مشهد">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>MORTEX | نرخ ارز مشهد</title>
+<style>
+:root{color-scheme:dark;--bg:#061522;--panel:#0d2638;--panel2:#102f43;--line:#1d465c;--cyan:#37d6d0;--blue:#398bff;--muted:#9bb6c5;--white:#f4fbff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#123b53 0,transparent 42%),var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+main{width:min(720px,100%);margin:auto;padding:22px 16px 38px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#042033;font-weight:900;font-size:19px;box-shadow:0 8px 26px #1bcac344}
+h1{font-size:20px;margin:0} .sub{font-size:12px;color:var(--muted);margin-top:5px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--cyan);font-size:12px}
+.hero{background:linear-gradient(135deg,#123b50,#0c2639 70%);border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:16px}
+.hero h2{font-size:16px;margin:0 0 8px}.hero p{color:var(--muted);font-size:12px;line-height:1.9;margin:0}
+.cards{display:grid;grid-template-columns:1fr;gap:12px}
+.card{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:17px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.currency{display:flex;align-items:center;gap:10px}.flag{width:38px;height:38px;border-radius:13px;background:#153e53;display:grid;place-items:center;font-size:21px}
+.name{font-weight:bold;font-size:15px}.code{color:var(--muted);font-size:11px;margin-top:4px}
+.price{font-size:25px;font-weight:800;letter-spacing:.3px;margin:18px 0 5px;direction:ltr;text-align:right}.unit{font-size:11px;color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+button{border:0;border-radius:12px;padding:11px 14px;font:inherit;font-size:12px;font-weight:bold;background:linear-gradient(135deg,var(--cyan),#57aaff);color:#032235;cursor:pointer}
+button.secondary{background:#17384b;color:var(--white);border:1px solid var(--line)}
+.status{color:var(--muted);font-size:11px;line-height:1.8}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.note{margin-top:16px;padding:13px 15px;border:1px solid #6b5426;background:#302817;border-radius:14px;color:#f5d89a;font-size:11px;line-height:1.9}
+footer{text-align:center;color:#7895a6;font-size:10px;margin-top:25px}
+dialog{background:#0d2638;color:var(--white);border:1px solid var(--line);border-radius:20px;width:min(420px,calc(100% - 28px));padding:20px}
+dialog::backdrop{background:#000b}label{display:block;font-size:12px;color:var(--muted);margin:14px 0 7px}input{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#071b2b;color:white;font:inherit;font-size:16px;direction:ltr}
+@media(min-width:560px){.cards{grid-template-columns:repeat(2,1fr)}.card:first-child{grid-column:span 2}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><div class="logo">MX</div><div><h1>MORTEX</h1><div class="sub">داشبورد ارز • بازار مشهد</div></div></div><div class="pill">نسخه آزمایشی ۱</div></header>
+<section class="hero"><h2>نرخ ارز در مشهد</h2><p>قیمت‌ها را می‌توانی بر اساس نرخ اعلامی صرافی یا بازار موردنظرت وارد و ذخیره کنی. تا زمان اتصال منبع معتبر و زنده، هیچ نرخ ساختگی نمایش داده نمی‌شود.</p></section>
+<section class="cards" id="cards">
+<article class="card"><div class="top"><div class="currency"><div class="flag">🇺🇸</div><div><div class="name">دلار آمریکا</div><div class="code">USD • هر ۱ دلار</div></div></div><button class="secondary" onclick="editRate('usd')">ثبت قیمت</button></div><div class="price" id="usd-price">—</div><div class="unit">تومان</div><div class="row"><span class="status" id="usd-time">هنوز قیمتی ثبت نشده</span><span class="status">مشهد</span></div></article>
+<article class="card"><div class="top"><div class="currency"><div class="flag">🇮🇶</div><div><div class="name">دینار عراق</div><div class="code">IQD • هر ۱۰۰۰ دینار</div></div></div><button class="secondary" onclick="editRate('iqd')">ثبت قیمت</button></div><div class="price" id="iqd-price">—</div><div class="unit">تومان</div><div class="row"><span class="status" id="iqd-time">هنوز قیمتی ثبت نشده</span><span class="status">مشهد</span></div></article>
+<article class="card"><div class="top"><div class="currency"><div class="flag">🇰🇼</div><div><div class="name">دینار کویت</div><div class="code">KWD • هر ۱ دینار</div></div></div><button class="secondary" onclick="editRate('kwd')">ثبت قیمت</button></div><div class="price" id="kwd-price">—</div><div class="unit">تومان</div><div class="row"><span class="status" id="kwd-time">هنوز قیمتی ثبت نشده</span><span class="status">مشهد</span></div></article>
+</section>
+<div class="actions"><button onclick="refreshView()">به‌روزرسانی نمایش</button><button class="secondary" onclick="installApp()">راهنمای نصب</button></div>
+<div class="note">توجه: این نسخه هنوز به منبع زنده قیمت بازار مشهد متصل نیست. برای جلوگیری از نمایش قیمت اشتباه، نرخ‌ها فقط پس از ثبت دستی نمایش داده می‌شوند. اطلاعات در همین دستگاه ذخیره می‌شود.</div>
+<footer>© MORTEX • ساخته‌شده برای نمایش نرخ ارز به تومان</footer>
+</main>
+<dialog id="editor"><form method="dialog" id="rate-form"><h3 id="dialog-title">ثبت قیمت</h3><label for="amount">قیمت به تومان</label><input id="amount" type="number" min="0" step="1" inputmode="numeric" placeholder="مثلاً ۸۵۰۰۰" required><label for="source">منبع قیمت (اختیاری)</label><input id="source" type="text" maxlength="60" placeholder="مثلاً صرافی در مشهد"><div class="actions"><button value="save" type="submit">ذخیره قیمت</button><button class="secondary" value="cancel" type="button" onclick="document.getElementById('editor').close()">انصراف</button></div></form></dialog>
+<script>
+const labels={usd:'دلار آمریکا',iqd:'دینار عراق (هر ۱۰۰۰ دینار)',kwd:'دینار کویت'};
+let current='';
+const fmt=n=>new Intl.NumberFormat('fa-IR').format(n);
+function getData(){try{return JSON.parse(localStorage.getItem('mortexRates')||'{}')}catch{return {}}}
+function render(){const data=getData();for(const key of Object.keys(labels)){const item=data[key];document.getElementById(key+'-price').textContent=item?fmt(item.amount):'—';document.getElementById(key+'-time').textContent=item?'ثبت: '+new Date(item.updated).toLocaleString('fa-IR')+(item.source?' • '+item.source:''):'هنوز قیمتی ثبت نشده';}}
+function editRate(key){current=key;document.getElementById('dialog-title').textContent='ثبت قیمت '+labels[key];const item=getData()[key];document.getElementById('amount').value=item?.amount||'';document.getElementById('source').value=item?.source||'';document.getElementById('editor').showModal();}
+document.getElementById('rate-form').addEventListener('submit',e=>{if(e.submitter?.value!=='save')return;e.preventDefault();const amount=Number(document.getElementById('amount').value);if(!Number.isFinite(amount)||amount<=0)return;const data=getData();data[current]={amount,source:document.getElementById('source').value.trim(),updated:new Date().toISOString()};localStorage.setItem('mortexRates',JSON.stringify(data));document.getElementById('editor').close();render();});
+function refreshView(){render();}
+function installApp(){alert('برای نصب: از منوی Chrome گزینه «افزودن به صفحه اصلی» یا «Install app» را انتخاب کن.');}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+render();
+</script>
+</body></html>
