@@ -1,0 +1,15 @@
+{
+  "name": "MORTEX - نرخ ارز مشهد",
+  "short_name": "MORTEX",
+  "description": "نمایش نرخ دلار و دینار در بازار مشهد",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#061522",
+  "theme_color": "#071b2b",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
